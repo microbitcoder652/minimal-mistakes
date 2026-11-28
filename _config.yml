@@ -139,6 +139,7 @@ exclude:
   - .jekyll-assets-cache
   - .sass-cache
   - assets/js/_main.js
+  - assets/js/custom.js
   - Capfile
   - config
   - Gemfile
@@ -281,3 +282,5 @@ defaults:
       share: true
       related: true
 
+after_footer_scripts:
+  - /assets/js/custom.min.js
