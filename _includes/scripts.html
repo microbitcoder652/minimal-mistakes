@@ -1,22 +1,18 @@
 {% assign locale = include.locale | default: site.locale %}
+
+<script src="{{ '/assets/js/vendor/jquery/jquery-3.7.1.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/plugins/smooth-scroll.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/plugins/jquery.greedy-navigation.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/plugins/jquery.magnific-popup.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/plugins/jquery.ba-throttle-debounce.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/plugins/jquery.fitvids.js' | relative_url }}"></script>
+
 {% if site.footer_scripts %}
   {% for script in site.footer_scripts %}
     <script src="{{ script | relative_url }}"></script>
   {% endfor %}
 {% else %}
   <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
-{% endif %}
-
-{% if site.search == true or page.layout == "search" %}
-  {%- assign search_provider = site.search_provider | default: "lunr" -%}
-  {%- case search_provider -%}
-    {%- when "lunr" -%}
-      {% include_cached search/lunr-search-scripts.html locale=locale %}
-    {%- when "google" -%}
-      {% include_cached search/google-search-scripts.html %}
-    {%- when "algolia" -%}
-      {% include_cached search/algolia-search-scripts.html locale=locale %}
-  {%- endcase -%}
 {% endif %}
 
 {% include analytics.html %}
